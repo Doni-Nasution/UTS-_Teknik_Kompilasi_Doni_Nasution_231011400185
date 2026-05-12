@@ -1,0 +1,26 @@
+1. Mengapa fungsi power() harus dipanggil di dalam term(), bukan sebaliknya?
+Karena operator pangkat (^) memiliki prioritas (precedence) lebih tinggi dibandingkan perkalian (*) dan pembagian (/). Dalam parsing ekspresi matematika, operasi dengan prioritas lebih tinggi harus diproses lebih dahulu.
+Urutan prioritas operator:
+1. ^
+2. * dan /
+3. + dan -
+Oleh karena itu, term() harus memanggil power() agar operasi pangkat diselesaikan terlebih dahulu sebelum operasi perkalian atau pembagian diproses.
+
+2. Apa yang terjadi pada fase Analisis Semantik jika variabel z digunakan tetapi tidak ada di symbol_table?
+Compiler akan menghasilkan Semantic Error karena variabel tersebut belum didefinisikan.
+Contoh: source_code = "z + 2"
+Jika z tidak ada di symbol_table, maka program akan menampilkan: Semantic Error: Undefined variable 'z'
+Hal ini terjadi karena fase analisis semantik bertugas memeriksa validitas makna program, termasuk memastikan semua variabel telah dideklarasikan.
+
+3. Mengapa instruksi a ^ 2 harus muncul sebelum instruksi + pada TAC?
+Karena hasil dari operasi pangkat diperlukan terlebih dahulu sebelum operasi penjumlahan dapat dilakukan.
+Contoh ekspresi: a ^ 2 + b * c
+Compiler harus menghitung:
+1. a ^ 2
+2. b * c
+3. hasil keduanya baru dijumlahkan
+Sehingga TAC menjadi: 
+t1 = a ^ 2
+t2 = b * c
+t3 = t1 + t2
+Hal ini mengikuti konsep operator precedence dan dependency antar operasi, di mana operasi yang menjadi operand harus selesai dihitung terlebih dahulu.
